@@ -8,7 +8,7 @@ const {
 const authGuard = require('../middleware/authGuard');
 const authorize = require('../middleware/authorize');
 const validateAppointment = require('../middleware/validateAppointment');
-const asyncHandler = require('../utils/asyncHandler');
+const asyncHandler = require('../middleware/asyncHandler');
 
 const router = express.Router();
 

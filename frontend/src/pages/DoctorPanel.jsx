@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   Activity,
   CalendarDays,
@@ -8,7 +8,9 @@ import {
   Stethoscope,
   UserRound,
 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import client from '../api/client.js'
+import { useAuth } from '../context/AuthContext.jsx'
 import './DoctorPanel.css'
 
 const STATUS_FLOW = ['booked', 'checked-in', 'in-consultation', 'completed']
@@ -30,6 +32,8 @@ function formatStatus(status) {
 }
 
 export default function DoctorPanel() {
+  const { logout } = useAuth()
+  const navigate = useNavigate()
   const [doctors, setDoctors] = useState([])
   const [loadingDoctors, setLoadingDoctors] = useState(true)
   const [doctorError, setDoctorError] = useState('')
@@ -41,6 +45,16 @@ export default function DoctorPanel() {
   const [queueError, setQueueError] = useState('')
   const [queueUnavailable, setQueueUnavailable] = useState(false)
   const [updatingAppointmentId, setUpdatingAppointmentId] = useState('')
+
+  const handleUnauthorized = useCallback((requestError) => {
+    if (requestError.response?.status !== 401) {
+      return false
+    }
+
+    logout()
+    navigate('/', { replace: true })
+    return true
+  }, [logout, navigate])
 
   useEffect(() => {
     let active = true
@@ -56,7 +70,9 @@ export default function DoctorPanel() {
         }
       } catch (requestError) {
         if (active) {
-          setDoctorError(getRequestError(requestError, 'Unable to load doctors.'))
+          if (!handleUnauthorized(requestError)) {
+            setDoctorError(getRequestError(requestError, 'Unable to load doctors.'))
+          }
         }
       } finally {
         if (active) {
@@ -69,7 +85,7 @@ export default function DoctorPanel() {
     return () => {
       active = false
     }
-  }, [])
+  }, [handleUnauthorized])
 
   useEffect(() => {
     let active = true
@@ -94,6 +110,9 @@ export default function DoctorPanel() {
         if (!active) {
           return
         }
+        if (handleUnauthorized(requestError)) {
+          return
+        }
         if (requestError.response?.status === 404) {
           setQueue([])
           setQueueUnavailable(true)
@@ -111,7 +130,7 @@ export default function DoctorPanel() {
     return () => {
       active = false
     }
-  }, [date])
+  }, [date, handleUnauthorized])
 
   async function handleAvailabilityToggle(doctor) {
     if (updatingDoctorId) {
@@ -142,6 +161,9 @@ export default function DoctorPanel() {
             : 'Availability saved. The doctor list was refreshed.',
         )
       } catch (requestError) {
+        if (handleUnauthorized(requestError)) {
+          return
+        }
         setDoctorError(
           `Availability saved, but the doctor list could not be refreshed: ${getRequestError(
             requestError,
@@ -150,6 +172,9 @@ export default function DoctorPanel() {
         )
       }
     } catch (requestError) {
+      if (handleUnauthorized(requestError)) {
+        return
+      }
       setDoctorError(getRequestError(requestError, 'Unable to update doctor availability.'))
     } finally {
       setUpdatingDoctorId('')
@@ -177,6 +202,9 @@ export default function DoctorPanel() {
         ),
       )
     } catch (requestError) {
+      if (handleUnauthorized(requestError)) {
+        return
+      }
       setQueueError(getRequestError(requestError, 'Unable to update appointment status.'))
     } finally {
       setUpdatingAppointmentId('')

@@ -11,8 +11,9 @@ import {
   Stethoscope,
   Video,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import client from '../api/client.js'
+import { useAuth } from '../context/AuthContext.jsx'
 import './BookAppointmentPage.css'
 
 const TIME_SLOTS = [
@@ -48,6 +49,8 @@ function formatFee(fee) {
 }
 
 export default function BookAppointmentPage() {
+  const { logout } = useAuth()
+  const navigate = useNavigate()
   const [doctors, setDoctors] = useState([])
   const [loadingDoctors, setLoadingDoctors] = useState(true)
   const [doctorId, setDoctorId] = useState('')
@@ -117,6 +120,12 @@ export default function BookAppointmentPage() {
       })
       setAppointmentNo(response.data.data.appointmentNo)
     } catch (requestError) {
+      if (requestError.response?.status === 401) {
+        logout()
+        navigate('/', { replace: true })
+        return
+      }
+
       setError(
         requestError.response?.data?.message ||
           'Unable to book your appointment. Please try again.',

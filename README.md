@@ -17,10 +17,10 @@ MediSlot is a full-stack appointment booking app for patients and clinic staff. 
 │   ├── controllers/     # Request handlers
 │   ├── events/          # In-process appointment events
 │   ├── listeners/       # Reminder listener
-│   ├── middleware/      # Authentication, authorization, validation, errors
+│   ├── middleware/      # Auth, authorization, validation, async wrapping, errors
 │   ├── models/          # Mongoose schemas
 │   ├── routes/          # REST API routes
-│   ├── utils/           # Cache, constants, async handler
+│   ├── utils/           # Cache and business constants
 │   ├── .env.example
 │   ├── seed.js
 │   └── server.js
