@@ -5,6 +5,7 @@ const bcrypt = require('bcrypt');
 const connectDB = require('./config/db');
 const User = require('./models/User');
 const Doctor = require('./models/Doctor');
+const Appointment = require('./models/Appointment');
 
 const doctorsToSeed = [
   {
@@ -60,6 +61,8 @@ async function seedDatabase() {
   await connectDB();
 
   try {
+    await Promise.all([User.init(), Doctor.init(), Appointment.init()]);
+
     await Doctor.deleteMany({});
     const doctors = await Doctor.insertMany(doctorsToSeed);
     console.log(
