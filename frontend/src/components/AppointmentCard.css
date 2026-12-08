@@ -1,0 +1,233 @@
+.appointment-card {
+  min-width: 0;
+  padding: 21px 23px 18px;
+  border: 1px solid #e1e9ea;
+  border-left: 4px solid var(--appointment-status-color);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(22 61 67 / 4%);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.appointment-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgb(22 61 67 / 9%);
+}
+
+.appointment-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf1f1;
+}
+
+.appointment-number {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+}
+
+.appointment-number-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: #f0f6f6;
+  color: #647d81;
+}
+
+.appointment-number > span:last-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.appointment-number-label,
+.appointment-detail-label {
+  color: #829397;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.appointment-number strong {
+  overflow: hidden;
+  color: #264347;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+}
+
+.appointment-status {
+  display: inline-flex;
+  min-height: 28px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.appointment-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.appointment-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 19px;
+  padding: 19px 0;
+}
+
+.appointment-detail {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  color: #729094;
+}
+
+.appointment-detail > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.appointment-detail strong {
+  overflow: hidden;
+  color: #2b464a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appointment-video-tag {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #e8f4ff;
+  color: #2563eb;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.appointment-fee {
+  grid-column: 1 / -1;
+}
+
+.appointment-card-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 13px;
+  border-top: 1px solid #edf1f1;
+}
+
+.appointment-cancel-button,
+.appointment-confirm-keep,
+.appointment-confirm-cancel {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.appointment-cancel-button {
+  color: #b42332;
+}
+
+.appointment-cancel-button:hover:not(:disabled) {
+  background: #fff1f2;
+}
+
+.appointment-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #697d80;
+  font-size: 0.76rem;
+}
+
+.appointment-confirm-keep {
+  border-color: #e1e9ea;
+  background: #fff;
+  color: #536b70;
+}
+
+.appointment-confirm-keep:hover:not(:disabled) {
+  background: #f5f8f8;
+}
+
+.appointment-confirm-cancel {
+  background: #b42332;
+  color: #fff;
+}
+
+.appointment-confirm-cancel:hover:not(:disabled) {
+  background: #951c29;
+}
+
+.appointment-cancel-button:disabled,
+.appointment-confirm-keep:disabled,
+.appointment-confirm-cancel:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.appointment-cancel-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgb(180 35 50 / 25%);
+  border-top-color: #b42332;
+  border-radius: 50%;
+  animation: appointment-spin 700ms linear infinite;
+}
+
+@keyframes appointment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .appointment-card {
+    padding: 17px 16px 14px;
+  }
+
+  .appointment-details {
+    column-gap: 10px;
+  }
+
+  .appointment-confirmation {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .appointment-confirmation > span {
+    width: 100%;
+    text-align: right;
+  }
+}
