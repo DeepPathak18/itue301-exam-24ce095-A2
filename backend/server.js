@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const doctorRoutes = require('./routes/doctorRoutes');
 const requestLogger = require('./middleware/requestLogger');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
@@ -28,9 +29,7 @@ app.get('/api/v1/health', (req, res) => {
 });
 
 app.use('/api/v1/auth', authRoutes);
-
-// Other route modules will be mounted here as they are added.
-// app.use('/api/v1/doctors', doctorRoutes);
+app.use('/api/v1/doctors', doctorRoutes);
 // app.use('/api/v1/appointments', appointmentRoutes);
 
 app.use(notFound);
