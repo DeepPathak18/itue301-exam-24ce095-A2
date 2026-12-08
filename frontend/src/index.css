@@ -267,6 +267,57 @@ select:focus-visible {
   animation: spin 750ms linear infinite;
 }
 
+.app-loader {
+  display: grid;
+  min-height: calc(100vh - 72px);
+  place-items: center;
+  padding: 28px;
+}
+
+.app-loader-card {
+  display: grid;
+  min-width: min(320px, 100%);
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 38px;
+  border: 1px solid #dfeaea;
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 50% 0, rgb(8 127 130 / 7%), transparent 58%),
+    #fff;
+  box-shadow: 0 16px 42px rgb(22 61 67 / 8%);
+}
+
+.app-loader-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 15px;
+  background: #e5f5f2;
+  color: var(--color-primary);
+}
+
+.app-loader-spinner {
+  width: 24px;
+  height: 24px;
+  margin: 4px 0;
+  border: 3px solid #dcefed;
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 750ms linear infinite;
+}
+
+.app-loader-card strong {
+  color: #29494e;
+  font-size: 0.9rem;
+}
+
+.app-loader-caption {
+  color: #829397;
+  font-size: 0.74rem;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

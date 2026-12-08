@@ -1,0 +1,584 @@
+.doctor-panel {
+  padding-bottom: 60px;
+}
+
+.doctor-panel-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 34px 0 25px;
+  padding: 28px 32px;
+  overflow: hidden;
+  border: 1px solid #cde6e3;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 70%), transparent 26%),
+    linear-gradient(112deg, #e4f6f2 0%, #f5fbfa 62%, #e8f4ff 100%);
+}
+
+.doctor-panel-hero::after {
+  position: absolute;
+  right: 106px;
+  bottom: -82px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgb(8 127 130 / 10%);
+  border-radius: 50%;
+  content: '';
+}
+
+.doctor-panel-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-primary-dark);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.doctor-panel-hero h1 {
+  margin: 8px 0 7px;
+  color: #173d42;
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  letter-spacing: -0.05em;
+}
+
+.doctor-panel-hero p {
+  max-width: 610px;
+  margin: 0;
+  color: #5d787c;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.doctor-panel-hero-icon {
+  z-index: 1;
+  display: grid;
+  width: 63px;
+  height: 63px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(8 127 130 / 13%);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 75%);
+  color: var(--color-primary);
+  box-shadow: 0 8px 24px rgb(22 61 67 / 7%);
+}
+
+.doctor-panel-section {
+  margin-bottom: 23px;
+  padding: 23px;
+  border: 1px solid #e0eaea;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(22 61 67 / 4%);
+}
+
+.doctor-panel-section-heading {
+  display: flex;
+  min-height: 47px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.doctor-panel-section-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #e5f5f2;
+  color: var(--color-primary);
+}
+
+.doctor-panel-section-heading h2 {
+  margin: 0 0 4px;
+  color: #23464b;
+  font-size: 1.05rem;
+  letter-spacing: -0.025em;
+}
+
+.doctor-panel-section-heading p {
+  margin: 0;
+  color: #809397;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.doctor-panel-count {
+  margin-left: auto;
+  padding: 7px 10px;
+  border: 1px solid #e4ecec;
+  border-radius: 99px;
+  color: #74898d;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doctor-panel-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+}
+
+.doctor-panel-loading {
+  display: flex;
+  min-height: 155px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #74898d;
+  font-size: 0.85rem;
+}
+
+.doctor-panel-loading .spinner {
+  width: 23px;
+  height: 23px;
+}
+
+.doctor-availability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.doctor-availability-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #e6eeee;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff, #fbfdfd);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.doctor-availability-card:hover {
+  border-color: #b7d9d6;
+  box-shadow: 0 6px 16px rgb(22 61 67 / 5%);
+}
+
+.doctor-card-avatar,
+.doctor-queue-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  background: #edf5f5;
+  color: #438285;
+}
+
+.doctor-card-avatar {
+  width: 42px;
+  height: 42px;
+}
+
+.doctor-card-details {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.doctor-card-details > strong {
+  overflow: hidden;
+  color: #29494e;
+  font-size: 0.86rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doctor-card-details > span:nth-child(2) {
+  overflow: hidden;
+  color: #7d9094;
+  font-size: 0.74rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doctor-availability-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  color: #89999c;
+  font-size: 0.68rem;
+}
+
+.doctor-availability-state i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a3afb1;
+}
+
+.doctor-availability-state.is-on {
+  color: #248054;
+}
+
+.doctor-availability-state.is-on i {
+  background: #2aab6b;
+  box-shadow: 0 0 0 3px #e4f6ec;
+}
+
+.doctor-switch-label {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: #829397;
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.doctor-switch-label input {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 99px;
+  background: #cbd6d7;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.doctor-switch-label input::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 18%);
+  content: '';
+  transition: transform 160ms ease;
+}
+
+.doctor-switch-label input:checked {
+  background: var(--color-primary);
+}
+
+.doctor-switch-label input:checked::before {
+  transform: translateX(16px);
+}
+
+.doctor-switch-label input:focus-visible {
+  outline: 3px solid rgb(8 127 130 / 25%);
+  outline-offset: 3px;
+}
+
+.doctor-switch-label input:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.doctor-panel-empty,
+.doctor-queue-empty,
+.doctor-queue-placeholder {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.doctor-panel-empty {
+  padding: 36px 20px;
+  color: #839397;
+  font-size: 0.85rem;
+}
+
+.doctor-queue-heading {
+  margin-bottom: 17px;
+}
+
+.queue-icon {
+  background: #edf2ff;
+  color: #5876bb;
+}
+
+.doctor-date-picker {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid #e0eaea;
+  border-radius: 9px;
+  color: #698084;
+}
+
+.doctor-date-picker input {
+  width: 132px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: #35565a;
+  font-size: 0.77rem;
+}
+
+.doctor-date-picker input:focus-visible {
+  outline: none;
+}
+
+.doctor-queue-list {
+  display: grid;
+  gap: 9px;
+}
+
+.doctor-queue-row {
+  display: grid;
+  grid-template-columns: 1.15fr 1.1fr 0.65fr auto auto;
+  min-height: 75px;
+  align-items: center;
+  gap: 17px;
+  padding: 12px 14px;
+  border: 1px solid #e7eeee;
+  border-radius: 11px;
+  background: #fcfefe;
+}
+
+.doctor-queue-number,
+.doctor-queue-patient > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.doctor-queue-number > span,
+.doctor-queue-patient small {
+  color: #92a1a3;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.doctor-queue-number strong,
+.doctor-queue-patient strong {
+  overflow: hidden;
+  color: #38595d;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doctor-queue-patient {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.doctor-queue-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.doctor-queue-slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6d8589;
+  font-size: 0.78rem;
+}
+
+.doctor-status-pill {
+  padding: 7px 9px;
+  border-radius: 99px;
+  background: #f0f3f4;
+  color: #65777b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.doctor-status-pill.status-booked {
+  background: #eaf2ff;
+  color: #456db1;
+}
+
+.doctor-status-pill.status-checked-in {
+  background: #fff4df;
+  color: #99711f;
+}
+
+.doctor-status-pill.status-in-consultation {
+  background: #e8f5f1;
+  color: #16805e;
+}
+
+.doctor-status-pill.status-completed {
+  background: #eaf7ed;
+  color: #25834e;
+}
+
+.doctor-status-button {
+  min-height: 36px;
+  padding: 8px 11px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.doctor-status-complete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #25834e;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.doctor-queue-empty,
+.doctor-queue-placeholder {
+  min-height: 195px;
+  align-content: center;
+  gap: 9px;
+  border: 1px dashed #dce8e8;
+  border-radius: 12px;
+  background: #fbfdfd;
+  color: #809397;
+}
+
+.doctor-queue-empty > svg {
+  margin-bottom: 3px;
+  color: #9ab4b6;
+}
+
+.doctor-queue-empty strong {
+  color: #4a686c;
+  font-size: 0.88rem;
+}
+
+.doctor-queue-empty span,
+.doctor-queue-placeholder p {
+  margin: 0;
+  color: #899a9d;
+  font-size: 0.76rem;
+}
+
+.doctor-queue-placeholder-icon {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border-radius: 13px;
+  background: #edf5f4;
+  color: var(--color-primary);
+}
+
+.doctor-queue-placeholder h3 {
+  margin: 4px 0 0;
+  color: #3d5d61;
+  font-size: 0.92rem;
+}
+
+.doctor-queue-placeholder p {
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 850px) {
+  .doctor-queue-row {
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+  }
+
+  .doctor-status-pill {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 620px) {
+  .doctor-panel-hero {
+    margin-top: 23px;
+    padding: 22px;
+  }
+
+  .doctor-panel-hero-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .doctor-panel-section {
+    padding: 17px;
+  }
+
+  .doctor-panel-section-heading {
+    align-items: flex-start;
+  }
+
+  .doctor-panel-section-heading > div:nth-child(2) {
+    padding-top: 2px;
+  }
+
+  .doctor-panel-count {
+    display: none;
+  }
+
+  .doctor-availability-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doctor-queue-heading {
+    flex-wrap: wrap;
+  }
+
+  .doctor-date-picker {
+    width: 100%;
+    margin-left: 54px;
+  }
+
+  .doctor-queue-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .doctor-queue-number,
+  .doctor-queue-patient {
+    grid-column: 1;
+  }
+
+  .doctor-queue-slot,
+  .doctor-status-pill,
+  .doctor-status-button,
+  .doctor-status-complete {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .doctor-queue-slot {
+    grid-row: 1;
+  }
+
+  .doctor-status-pill {
+    grid-row: 2;
+  }
+
+  .doctor-status-button,
+  .doctor-status-complete {
+    grid-row: 3;
+  }
+}
