@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import NavBar from './components/NavBar.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
@@ -8,9 +8,11 @@ import LoginPage from './pages/LoginPage.jsx'
 import MyAppointmentsPage from './pages/MyAppointmentsPage.jsx'
 
 function App() {
+  const { pathname } = useLocation()
+
   return (
     <>
-      <NavBar />
+      {pathname !== '/' && <NavBar />}
       <Routes>
         <Route path="/" element={<LoginPage />} />
         <Route
